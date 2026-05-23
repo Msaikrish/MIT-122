@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointment Booking - Medicare Plus Hospital</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- EmailJS SDK -->
+  <script type="text/javascript"
+          src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script type="text/javascript">
+    (function () {
+      emailjs.init({ publicKey: 'c3nXdGVvh1qrHz4Mt' });
+    })();
+  </script>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="logo-title">
+      <img src="../images/logo.png" alt="Hospital Logo" class="logo">
+      <h1>Medicare Plus Hospital</h1>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav>
+      <ul class="menu">
+        <li><a href="../main.html">Home</a></li>
+
+        <li>
+          <a href="about.html">About</a>
+          <ul class="dropdown">
+            <li><a href="overview.html">Hospital Overview</a></li>
+            <li><a href="doctors.html">Our Doctors</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="services.html">Services</a>
+          <ul class="dropdown">
+            <li><a href="emergency.html">Emergency Care</a></li>
+            <li><a href="surgery.html">Surgery & Diagnostics</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="departments.html">Departments</a>
+          <ul class="dropdown">
+            <li><a href="cardiology.html">Cardiology</a></li>
+            <li><a href="pediatrics.html">Pediatrics</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="patients.html" class="active">Patients</a>
+          <ul class="dropdown">
+            <li><a href="appointments.html" class="active">Appointment Booking</a></li>
+            <li><a href="insurance.html">Insurance Info</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="contact.html">Contact Us</a>
+          <ul class="dropdown">
+            <li><a href="feedback.html">Feedback</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO ../image -->
+  <section class="hero hero-appointment">
+    <div class="hero-wrapper">
+      <img src="../images/appointment-hero.jpg" alt="Appointment Booking" class="hero-img">
+      <div class="hero-overlay"></div>
+      <div class="hero-text">
+        <h2>Book Your Appointment</h2>
+        <p>Quality Healthcare is Just One Step Away</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <section class="appointment-intro">
+      <h3>Schedule Your Visit</h3>
+      <p>
+        Please fill out the form below to book an appointment with one of our specialists.  
+        Our team will confirm your booking via phone or email within 24 hours.
+      </p>
+    </section>
+
+    <section class="appointment-form-section">
+      <div id="appointment-success" class="success-msg" style="display:none;">
+        <h3>&#10004; Appointment Submitted Successfully!</h3>
+        <p>Thank you, <span id="success-name"></span>. A confirmation email has been sent to your
+           inbox. Our team will contact you within 24 hours to confirm your booking.</p>
+      </div>
+      <form id="appointment-form" class="appointment-form" action="#" method="post">
+        <div class="form-row">
+          <label for="name">Full Name:</label>
+          <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-row">
+          <label for="email">Email Address:</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-row">
+          <label for="phone">Contact Number:</label>
+          <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+        </div>
+
+        <div class="form-row">
+          <label for="department">Select Department:</label>
+          <select id="department" name="department" required>
+            <option value="">-- Select --</option>
+            <option value="cardiology">Cardiology</option>
+            <option value="pediatrics">Pediatrics</option>
+            <option value="orthopedics">Orthopedics</option>
+            <option value="neurology">Neurology</option>
+            <option value="gynecology">Gynecology</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="doctor">Preferred Doctor:</label>
+          <input type="text" id="doctor" name="doctor" placeholder="Enter doctor's name (optional)">
+        </div>
+
+        <div class="form-row">
+          <label for="date">Preferred Date:</label>
+          <input type="date" id="date" name="date" required>
+        </div>
+
+        <div class="form-row">
+          <label for="message">Additional Notes:</label>
+          <textarea id="message" name="message" rows="4" placeholder="Enter any additional information"></textarea>
+        </div>
+
+        <div class="form-submit">
+          <button type="submit" class="btn">Submit Appointment</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="appointment-contact">
+      <h3>Need Assistance?</h3>
+      <p>Call our 24/7 Appointment Desk at <strong>+61 2 5550 4321</strong> or email us at  
+        <a href="mailto:appointments@medicareplus.com">appointments@medicareplus.com</a>.
+      </p>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Medicare Plus Hospital | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    document.getElementById('appointment-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      var form = this;
+      var submitBtn = form.querySelector('button[type="submit"]');
+
+      var name       = document.getElementById('name').value.trim();
+      var email      = document.getElementById('email').value.trim();
+      var phone      = document.getElementById('phone').value.trim();
+      var department = document.getElementById('department').value;
+      var doctor     = document.getElementById('doctor').value.trim() || '(any available)';
+      var date       = document.getElementById('date').value;
+      var notes      = document.getElementById('message').value.trim() || '(none)';
+
+      var templateParams = {
+        to_name:    name,
+        to_email:   email,
+        phone:      phone,
+        department: department,
+        doctor:     doctor,
+        date:       date,
+        notes:      notes
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+
+      emailjs.send('service_s6f11ok', 'template_mqo0059', templateParams)
+        .then(function () {
+          document.getElementById('success-name').textContent = name;
+          form.style.display = 'none';
+          var msg = document.getElementById('appointment-success');
+          msg.style.display = 'block';
+          msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        })
+        .catch(function (err) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit Appointment';
+          alert('Sorry, the confirmation email could not be sent.\n\n' +
+                'Error: ' + (err && err.text ? err.text : JSON.stringify(err)));
+        });
+    });
+  </script>
+</body>
+</html>

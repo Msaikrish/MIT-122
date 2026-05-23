@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medicare Plus Hospital - Home</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo-title">
+      <img src="images/logo.png" alt="Hospital Logo" class="logo">
+      <h1>Medicare Plus Hospital</h1>
+    </div>
+    <nav>
+      <ul class="menu">
+        <li><a href="main.html" class="active">Home</a></li>
+        <li>
+          <a href="html/about.html">About</a>
+          <ul class="dropdown">
+            <li><a href="html/overview.html">Hospital Overview</a></li>
+            <li><a href="html/doctors.html">Our Doctors</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="html/services.html">Services</a>
+          <ul class="dropdown">
+            <li><a href="html/emergency.html">Emergency Care</a></li>
+            <li><a href="html/surgery.html">Surgery & Diagnostics</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="html/departments.html">Departments</a>
+          <ul class="dropdown">
+            <li><a href="html/cardiology.html">Cardiology</a></li>
+            <li><a href="html/pediatrics.html">Pediatrics</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="html/patients.html">Patients</a>
+          <ul class="dropdown">
+            <li><a href="html/appointments.html">Appointment Booking</a></li>
+            <li><a href="html/insurance.html">Insurance Info</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="html/contact.html">Contact Us</a>
+          <ul class="dropdown">
+            <li><a href="html/feedback.html">Feedback</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION WITH HOSPITAL IMAGE -->
+  <section class="hero">
+    <!-- <img src="images/hero-hospital.png" alt="Hospital Building" class="hero-img"> -->
+    <img src="images/hero-hospital1.jpg" class="hero-img" style="display:block;">
+    <img src="images/hero-hospital2.jpg" class="hero-img">
+    <img src="images/hero-hospital3.jpg" class="hero-img">
+    <div class="hero-text">
+      <h2>Welcome to Medicare Plus Hospital</h2>
+      <p>Delivering world-class healthcare with compassion and innovation.</p>
+      <a href="html/appointments.html" class="btn">Book Appointment</a>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main>
+    <section class="intro">
+      <h3>About Our Hospital</h3>
+      <p>At Medicare Plus Hospital, we are dedicated to delivering exceptional patient care 
+         and advanced medical treatments with compassion and innovation.</p>
+    </section>
+
+    <section class="highlights">
+      <div class="card">
+        <h4>24/7 Emergency</h4>
+        <p>Round-the-clock emergency care with skilled professionals and modern facilities.</p>
+      </div>
+      <div class="card">
+        <h4>Expert Doctors</h4>
+        <p>Our doctors are highly qualified specialists in their respective fields.</p>
+      </div>
+      <div class="card">
+        <h4>Modern Labs</h4>
+        <p>State-of-the-art diagnostic and surgical equipment for accurate results.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Medicare Plus Hospital | All Rights Reserved</p>
+  </footer>
+  <script>
+// ---------------- IMAGE SLIDER ----------------
+let slideIndex = 0;
+const slides = document.querySelectorAll(".hero-img");
+
+function showSlides() {
+  slides.forEach((slide, index) => {
+    slide.style.display = "none";
+  });
+  slideIndex++;
+  if (slideIndex > slides.length) { slideIndex = 1; }
+  slides[slideIndex - 1].style.display = "block";
+  setTimeout(showSlides, 4000); // Change image every 4 seconds
+}
+
+document.addEventListener("DOMContentLoaded", showSlides);
+
+// ---------------- SMOOTH SCROLLING ----------------
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener("click", function(e) {
+    e.preventDefault();
+    document.querySelector(this.getAttribute("href")).scrollIntoView({
+      behavior: "smooth"
+    });
+  });
+});
+</script>
+
+</body>
+</html>

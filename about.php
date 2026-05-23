@@ -1,4 +1,8 @@
-<?php $page='about'; $title='About - Medicare Plus Hospital'; include 'includes/header.php'; ?>
+<?php
+$page  = 'about';
+$title = 'About - Medicare Plus Hospital';
+include 'includes/header.php';
+?>
 
 <section class="intro">
   <h3>About Medicare Plus Hospital</h3>
@@ -9,9 +13,18 @@
 </section>
 
 <section class="highlights">
-  <div class="card"><h4>Our Mission</h4><p>To deliver accessible, affordable and high-quality healthcare to every patient.</p></div>
-  <div class="card"><h4>Our Vision</h4><p>To be the most trusted hospital recognized for clinical excellence and innovation.</p></div>
-  <div class="card"><h4>Our Values</h4><p>Compassion, integrity, excellence, and respect for every life we serve.</p></div>
+  <div class="card">
+    <h4>Our Mission</h4>
+    <p>To deliver accessible, affordable and high-quality healthcare to every patient.</p>
+  </div>
+  <div class="card">
+    <h4>Our Vision</h4>
+    <p>To be the most trusted hospital recognized for clinical excellence and innovation.</p>
+  </div>
+  <div class="card">
+    <h4>Our Values</h4>
+    <p>Compassion, integrity, excellence, and respect for every life we serve.</p>
+  </div>
 </section>
 
 <?php include 'includes/footer.php'; ?>

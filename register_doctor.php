@@ -1,5 +1,6 @@
 <?php
-$page='reg_doctor'; $title='Register Doctor - Medicare Plus';
+$page  = 'reg_doctor';
+$title = 'Register Doctor - Medicare Plus';
 include 'includes/header.php';
 include 'config/database.php';
 

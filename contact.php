@@ -1,4 +1,8 @@
-<?php $page='contact'; $title='Contact - Medicare Plus Hospital'; include 'includes/header.php'; ?>
+<?php
+$page  = 'contact';
+$title = 'Contact - Medicare Plus Hospital';
+include 'includes/header.php';
+?>
 
 <section class="intro">
   <h3>Contact Us</h3>

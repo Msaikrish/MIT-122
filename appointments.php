@@ -1,5 +1,6 @@
 <?php
-$page='appointments'; $title='Book Appointment - Medicare Plus';
+$page  = 'appointments';
+$title = 'Book Appointment - Medicare Plus';
 include 'includes/header.php';
 include 'config/database.php';
 

@@ -1,5 +1,6 @@
 <?php
-$page='v_doctors'; $title='Doctor List - Medicare Plus';
+$page  = 'v_doctors';
+$title = 'Doctor List - Medicare Plus';
 include 'includes/header.php';
 include 'config/database.php';
 

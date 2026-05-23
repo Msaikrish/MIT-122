@@ -1,5 +1,6 @@
 <?php
-$page='doctors'; $title='Our Doctors - Medicare Plus Hospital';
+$page  = 'doctors';
+$title = 'Our Doctors - Medicare Plus Hospital';
 include 'includes/header.php';
 include 'config/database.php';
 

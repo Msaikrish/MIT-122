@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback - Medicare Plus Hospital</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header>
+    <div class="logo-title">
+      <img src="../images/logo.png" alt="Hospital Logo" class="logo">
+      <h1>Medicare Plus Hospital</h1>
+    </div>
+    <nav>
+      <ul class="menu">
+        <li><a href="../main.html">Home</a></li>
+        <li>
+          <a href="about.html">About</a>
+          <ul class="dropdown">
+            <li><a href="overview.html">Hospital Overview</a></li>
+            <li><a href="doctors.html">Our Doctors</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="services.html">Services</a>
+          <ul class="dropdown">
+            <li><a href="emergency.html">Emergency Care</a></li>
+            <li><a href="surgery.html">Surgery & Diagnostics</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="departments.html">Departments</a>
+          <ul class="dropdown">
+            <li><a href="cardiology.html">Cardiology</a></li>
+            <li><a href="pediatrics.html">Pediatrics</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="patients.html">Patients</a>
+          <ul class="dropdown">
+            <li><a href="appointments.html">Appointment Booking</a></li>
+            <li><a href="insurance.html">Insurance Info</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="contact.html">Contact Us</a>
+          <ul class="dropdown">
+            <li><a href="feedback.html" class="active">Feedback</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="feedback-container">
+      <div class="feedback-form-box">
+        <h2>Share Your Feedback</h2>
+        <form class="feedback-form" id="feedbackForm">
+          <label for="name">Full Name:</label>
+          <input type="text" id="name" placeholder="Enter your full name">
+
+          <label for="department">Department Visited:</label>
+          <select id="department">
+            <option value="">-- Select Department --</option>
+            <option>Cardiology</option>
+            <option>Pediatrics</option>
+            <option>Orthopedics</option>
+            <option>Emergency</option>
+          </select>
+
+          <label>Rate Our Service:</label>
+          <div class="rating-options">
+            <label><input type="radio" name="rating" value="Excellent"> Excellent</label>
+            <label><input type="radio" name="rating" value="Good"> Good</label>
+            <label><input type="radio" name="rating" value="Average"> Average</label>
+            <label><input type="radio" name="rating" value="Poor"> Poor</label>
+          </div>
+
+          <label for="comments">Comments:</label>
+          <textarea id="comments" rows="4" placeholder="Share your feedback here..."></textarea>
+
+          <button type="submit" class="btn">Submit Feedback</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Medicare Plus Hospital | All Rights Reserved</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+  const form = document.getElementById("feedbackForm");
+  form.addEventListener("submit", function(event) {
+    event.preventDefault();
+    const name = document.getElementById("name").value.trim();
+    const dept = document.getElementById("department").value;
+    const comments = document.getElementById("comments").value.trim();
+    const rating = document.querySelector("input[name='rating']:checked");
+
+    if (!name || !dept || !comments || !rating) {
+      alert("⚠️ Please complete all fields and select a rating before submitting!");
+      return;
+    }
+
+    alert(`💙 Thank you, ${name}! Your ${rating.value} feedback for the ${dept} department has been submitted successfully.`);
+    form.reset();
+  });
+  </script>
+</body>
+</html>

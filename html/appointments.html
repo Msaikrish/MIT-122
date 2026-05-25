@@ -174,33 +174,55 @@
       var date       = document.getElementById('date').value;
       var notes      = document.getElementById('message').value.trim() || '(none)';
 
-      var templateParams = {
-        to_name:    name,
-        to_email:   email,
-        phone:      phone,
-        department: department,
-        doctor:     doctor,
-        date:       date,
-        notes:      notes
-      };
-
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending...';
 
-      emailjs.send('service_s6f11ok', 'template_mqo0059', templateParams)
-        .then(function () {
-          document.getElementById('success-name').textContent = name;
-          form.style.display = 'none';
-          var msg = document.getElementById('appointment-success');
-          msg.style.display = 'block';
-          msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      // Step 1: Save to database via PHP API
+      fetch('../api/book_appointment.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name,
+          email: email,
+          phone: phone,
+          department: department,
+          doctor: doctor,
+          date: date,
+          message: notes
         })
-        .catch(function (err) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Submit Appointment';
-          alert('Sorry, the confirmation email could not be sent.\n\n' +
-                'Error: ' + (err && err.text ? err.text : JSON.stringify(err)));
-        });
+      })
+      .then(function(response) { return response.json(); })
+      .then(function(result) {
+        if (!result.success) {
+          throw new Error(result.message || 'Failed to save appointment.');
+        }
+
+        // Step 2: Send confirmation email via EmailJS
+        var templateParams = {
+          to_name:    name,
+          to_email:   email,
+          phone:      phone,
+          department: department,
+          doctor:     doctor,
+          date:       date,
+          notes:      notes
+        };
+
+        return emailjs.send('service_s6f11ok', 'template_mqo0059', templateParams);
+      })
+      .then(function () {
+        document.getElementById('success-name').textContent = name;
+        form.style.display = 'none';
+        var msg = document.getElementById('appointment-success');
+        msg.style.display = 'block';
+        msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      })
+      .catch(function (err) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Appointment';
+        alert('Sorry, something went wrong.\n\n' +
+              'Error: ' + (err.message || err.text || JSON.stringify(err)));
+      });
     });
   </script>
 </body>

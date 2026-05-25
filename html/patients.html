@@ -138,11 +138,127 @@
       <p>Our patient support team is here 24/7 to assist you with appointments and care information.</p>
       <a href="contact.html" class="btn">Contact Support</a>
     </section>
+
+    <!-- PATIENT REGISTRATION FORM -->
+    <section class="appointment-form-section">
+      <h3>Register as a New Patient</h3>
+      <p>Fill in your details below to create your patient profile.</p>
+
+      <div id="register-success" class="success-msg" style="display:none;">
+        <h3>&#10004; Registration Successful!</h3>
+        <p>Welcome, <span id="success-reg-name"></span>! A confirmation email has been sent to your inbox.
+           You can now <a href="appointments.html">book an appointment</a>.</p>
+      </div>
+
+      <form id="patient-register-form" class="appointment-form" method="post">
+        <div class="form-row">
+          <label for="reg-name">Full Name:</label>
+          <input type="text" id="reg-name" name="name" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-row">
+          <label for="reg-email">Email Address:</label>
+          <input type="email" id="reg-email" name="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-row">
+          <label for="reg-age">Age:</label>
+          <input type="number" id="reg-age" name="age" min="1" max="130" placeholder="Enter your age" required>
+        </div>
+
+        <div class="form-row">
+          <label for="reg-gender">Gender:</label>
+          <select id="reg-gender" name="gender">
+            <option value="">-- Select --</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="reg-contact">Contact Number:</label>
+          <input type="tel" id="reg-contact" name="contact" placeholder="Enter your phone number" required>
+        </div>
+
+        <div class="form-submit">
+          <button type="submit" class="btn">Register</button>
+        </div>
+      </form>
+    </section>
   </main>
 
   <!-- FOOTER -->
   <footer>
     <p>&copy; 2025 Medicare Plus Hospital | All Rights Reserved</p>
   </footer>
+
+  <!-- EmailJS SDK -->
+  <script type="text/javascript"
+          src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script type="text/javascript">
+    (function () {
+      emailjs.init({ publicKey: 'c3nXdGVvh1qrHz4Mt' });
+    })();
+  </script>
+
+  <script>
+    document.getElementById('patient-register-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      var form = this;
+      var submitBtn = form.querySelector('button[type="submit"]');
+      var name    = document.getElementById('reg-name').value.trim();
+      var email   = document.getElementById('reg-email').value.trim();
+      var age     = document.getElementById('reg-age').value;
+      var gender  = document.getElementById('reg-gender').value;
+      var contact = document.getElementById('reg-contact').value.trim();
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Registering...';
+
+      // Step 1: Save to database via PHP API
+      fetch('../api/register_patient.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name,
+          email: email,
+          age: age,
+          gender: gender,
+          contact: contact
+        })
+      })
+      .then(function(response) { return response.json(); })
+      .then(function(result) {
+        if (!result.success) {
+          throw new Error(result.message || 'Registration failed.');
+        }
+
+        // Step 2: Send confirmation email via EmailJS
+        var templateParams = {
+          to_name:  name,
+          to_email: email,
+          phone:    contact,
+          message:  'Your patient registration at Medicare Plus Hospital is confirmed. Patient ID: ' + result.patient_id
+        };
+
+        return emailjs.send('service_s6f11ok', 'template_mqo0059', templateParams);
+      })
+      .then(function() {
+        document.getElementById('success-reg-name').textContent = name;
+        form.style.display = 'none';
+        var msg = document.getElementById('register-success');
+        msg.style.display = 'block';
+        msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      })
+      .catch(function(err) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Register';
+        alert('Sorry, something went wrong.\n\n' +
+              'Error: ' + (err.message || err.text || JSON.stringify(err)));
+      });
+    });
+  </script>
 </body>
 </html>

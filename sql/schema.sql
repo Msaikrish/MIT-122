@@ -10,6 +10,7 @@ USE medicare_plus;
 CREATE TABLE IF NOT EXISTS patients (
     id      INT AUTO_INCREMENT PRIMARY KEY,
     name    VARCHAR(100) NOT NULL,
+    email   VARCHAR(150) NOT NULL,
     age     INT          NOT NULL,
     gender  VARCHAR(10),
     contact VARCHAR(20),
@@ -28,13 +29,14 @@ CREATE TABLE IF NOT EXISTS doctors (
 -- 3) Appointments
 CREATE TABLE IF NOT EXISTS appointments (
     id               INT AUTO_INCREMENT PRIMARY KEY,
-    patient_id       INT NOT NULL,
-    doctor_id        INT NOT NULL,
+    patient_name     VARCHAR(100) NOT NULL,
+    patient_email    VARCHAR(150) NOT NULL,
+    phone            VARCHAR(20),
+    department       VARCHAR(100),
+    doctor_name      VARCHAR(100),
     appointment_date DATE NOT NULL,
     notes            VARCHAR(255),
-    created_at       TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (patient_id) REFERENCES patients(id) ON DELETE CASCADE,
-    FOREIGN KEY (doctor_id)  REFERENCES doctors(id)  ON DELETE CASCADE
+    created_at       TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 -- Sample seed data (optional)
